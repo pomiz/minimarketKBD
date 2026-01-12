@@ -36,7 +36,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'authenticate']);
 
     Route::get('/register', [RegisterController::class, 'registerForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'storeRegister'])->name('register.store');
+    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
 });
 
 /*

@@ -15,10 +15,12 @@ public function up(): void
         $table->id();
 
         // relasi ke orders
-        $table->foreignId('order_id')->constrained()->onDelete('cascade');
+        $table->unsignedBigInteger('order_id');
+        $table->foreign('order_id')->references('id')->on('orders')->onDelete('cascade');
 
         // relasi ke products
-        $table->foreignId('product_id')->constrained()->onDelete('cascade');
+        $table->unsignedBigInteger('product_id');
+        $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
 
         $table->integer('qty')->default(1);
 
